@@ -1,0 +1,88 @@
+﻿<Window x:Class="WPFApp2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Задание 1 - Приоритет стилей" 
+        Height="450" 
+        Width="700"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <!-- Простой стиль для кнопок -->
+        <Style x:Key="TestStyle" TargetType="Button">
+            <Setter Property="Background" Value="Blue"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Width" Value="200"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+    </Window.Resources>
+
+    <StackPanel Margin="20" VerticalAlignment="Center">
+        <TextBlock Text="Задание 1: Приоритет стиля vs локальное свойство"
+                   FontSize="18" 
+                   FontWeight="Bold" 
+                   Margin="0,0,0,20"
+                   HorizontalAlignment="Center"/>
+
+        <!-- Кнопка 1: Только стиль -->
+        <Border BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="5">
+            <StackPanel>
+                <TextBlock Text="Кнопка 1: Только стиль" FontWeight="Bold"/>
+                <Button Style="{StaticResource TestStyle}" 
+                        Content="Синяя кнопка (стиль)"/>
+                <TextBlock Text="→ Синий фон из стиля" Foreground="Blue"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Кнопка 2: Стиль + локальный Background -->
+        <Border BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="5">
+            <StackPanel>
+                <TextBlock Text="Кнопка 2: Стиль + локальный Background='Red'" FontWeight="Bold"/>
+                <Button Style="{StaticResource TestStyle}" 
+                        Background="Red"
+                        Content="Красная кнопка"/>
+                <TextBlock Text="→ Красный фон (локальный переопределил стиль)" Foreground="Red"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Кнопка 3: Стиль + несколько локальных свойств -->
+        <Border BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="5">
+            <StackPanel>
+                <TextBlock Text="Кнопка 3: Стиль + много локальных свойств" FontWeight="Bold"/>
+                <Button Style="{StaticResource TestStyle}" 
+                        Background="Green"
+                        Foreground="Yellow"
+                        FontSize="18"
+                        Width="250"
+                        Content="Зеленая кнопка"/>
+                <TextBlock Text="→ Зеленый фон, желтый текст (всё переопределилось)" Foreground="Green"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Кнопка 4: Без стиля -->
+        <Border BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="5">
+            <StackPanel>
+                <TextBlock Text="Кнопка 4: Без стиля" FontWeight="Bold"/>
+                <Button Background="Purple"
+                        Foreground="White"
+                        Content="Фиолетовая кнопка"/>
+                <TextBlock Text="→ Фиолетовый фон (локальные свойства)" Foreground="Purple"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Вывод -->
+        <Border BorderBrush="Red" BorderThickness="2" Padding="10" Margin="5" Background="#FFFFF0F0">
+            <StackPanel>
+                <TextBlock Text="ВЫВОД:" FontWeight="Bold" FontSize="16"/>
+                <TextBlock TextWrapping="Wrap" Margin="5">
+                    <Run FontWeight="Bold">Локальное свойство имеет БОЛЬШИЙ ПРИОРИТЕТ, чем стиль.</Run>
+                    <LineBreak/>
+                    <Run>Кнопка 2 переопределила Background с Blue на Red.</Run>
+                    <LineBreak/>
+                    <Run>Кнопка 3 переопределила всё: Background, Foreground, FontSize, Width.</Run>
+                </TextBlock>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</Window>
